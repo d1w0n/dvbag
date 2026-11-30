@@ -14,6 +14,7 @@ class Projectile(Instance):
         self.damage = damage
         self.trail = trail
         self.trail_timer = 0
+        self.velocity_x, self.velocity_y = self.get_velocity_direction(self.direction, self.speed)
 
     def update(self, data):
         self.nearby = data["instances"].get_nearby(self.x, self.y)
@@ -22,12 +23,10 @@ class Projectile(Instance):
             # if colliding with an enemy, remove itself.
 
     def tick(self, data):
-        self.velocity_x, self.velocity_y = self.get_velocity_direction(self.direction, self.speed)
-        self.velocity_x *= data["delta_time"]
-        self.velocity_y *= data["delta_time"]
-        self.x += self.velocity_x
-        self.y += self.velocity_y
-        self.speed *= self.drag ** data["delta_time"]
+        self.velocity_x *= self.drag ** data["delta_time"]
+        self.velocity_y *= self.drag ** data["delta_time"]
+        self.x += self.velocity_x * data["delta_time"]
+        self.y += self.velocity_y * data["delta_time"]
         # change x and y by velocities.
         
         if self.trail: self.trail_timer += data["delta_time"]
@@ -183,6 +182,7 @@ class Beam(Projectile):
             if self.get_wall_collision(data): self._collision = True
 
         self.remove = True
+        for _ in range(3): data["instances"].add_ProjectileParticle(self._window, "assets/images/magentadot.png", self.x, self.y, 12, 12, self.direction + random.randint(-45, 45), 20, 1, 150)
 
     def update(self, data): pass
     def tick(self, data):
@@ -227,6 +227,7 @@ class BombProjectile(Projectile):
             self.speed = self._init_speed * 2
             mouse_x, mouse_y = pygame.mouse.get_pos()
             self.direction = math.degrees(math.atan2(mouse_y + data["camera"].y - self.y, mouse_x + data["camera"].x - self.x))
+            self.velocity_x, self.velocity_y = self.get_velocity_direction(self.direction, self.speed)
             #for _ in range(5): data["instances"].add_ProjectileParticle(self._window, "assets/images/dot.png", self.x, self.y, 12, 12, random.randint(1, 360), 15, 1, 250)              
 
         if (pygame.time.get_ticks() - self._init_ticks) > self.duration: self.remove = True

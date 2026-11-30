@@ -29,6 +29,7 @@ class Player(Instance):
         self.dash_cooldown = 500
         self.dash_duration = 250
         self.trail_timer = 0
+        self.magnet_range = 100
         self._angle = 0
 
     def update_health_ui(self, ui_list):
@@ -65,7 +66,7 @@ class Player(Instance):
             for particle in self.nearby["Particle"]:
                 if not particle.type == "EnemyParticle": continue
                 if not self.get_collision(particle): continue
-                self.health += 5
+                self.health += particle.value
                 if self.health > 100: self.health = 100
                 self.update_health_ui(data["ui"].ui_lists["ui"])
 
@@ -128,7 +129,7 @@ class Player(Instance):
 
                     case "Shotgun":
                         for _ in range(5): data["instances"].add_Beam(self._window, self.x, self.y, 24, 24, math.degrees(math.atan2(mouse_y + data["camera"].y - self.y, mouse_x + data["camera"].x - self.x)) + random.randint(-30, 30), 15)
-                        for _ in range(3): data["instances"].add_ProjectileParticle(self._window, "assets/images/magentadot.png", self.x, self.y, 12, 12, math.degrees(math.atan2(mouse_y + data["camera"].y - self.y, mouse_x + data["camera"].x - self.x)) + random.randint(-45, 45), 20, 1, 150)
+                        for _ in range(5): data["instances"].add_ProjectileParticle(self._window, "assets/images/magentadot.png", self.x, self.y, 12, 12, math.degrees(math.atan2(mouse_y + data["camera"].y - self.y, mouse_x + data["camera"].x - self.x)) + random.randint(-45, 45), 20, 1, 150)
                         data["camera"].add_shake(0.9, 10)
 
                     case "Melee": data["instances"].add_Melee(self._window, self.x, self.y, 144, 144, "Player", 100, 50)

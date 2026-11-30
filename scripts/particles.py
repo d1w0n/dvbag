@@ -7,6 +7,7 @@ class Particle(Instance):
     def __init__(self, window, type, sprite, x, y, width, height, direction, speed, drag, duration):
         super().__init__("Particle", type, sprite, window, x, y, width, height)
         self.direction = direction
+        self.speed = speed
         self.drag = drag
         self.duration = duration
         self._init_ticks = pygame.time.get_ticks()
@@ -35,10 +36,14 @@ class Particle(Instance):
         self._window.blit(self._sprite, (self.x - self.width / 2 - camera.x + camera.shake_x, self.y - self.height / 2 - camera.y + camera.shake_y))
 
 class EnemyParticle(Particle):
-    def __init__(self, window, x, y, width, height, direction, speed, drag, duration): super().__init__(window, "EnemyParticle", "assets/images/placeholder_green.png", x, y, width, height, direction, speed, drag, duration)
+    def __init__(self, window, x, y, width, height, direction, speed, drag, duration, value): 
+        super().__init__(window, "EnemyParticle", "assets/images/placeholder_green.png", x, y, width, height, direction, speed, drag, duration)
+        self.value = value
+        
     def update(self, data):
         for player in data["instances"].all_instances["Player"]:
             if not player.type == "Player": continue
+            if self.get_instance_in_range(player, player.magnet_range): self.velocity_x, self.velocity_y = self.get_velocity(player.x - self.x, player.y - self.y, self.speed)
             if self.get_collision(player): self.remove = True
 
         super().update(data)

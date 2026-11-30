@@ -61,7 +61,7 @@ class Enemy(Instance):
         # moves towards the target position and angle.
 
         if self.remove:
-            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000)
+            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 2)
             # create 5 particles on death. 
 
     def render(self, camera):
@@ -117,7 +117,7 @@ class ProjectileEnemy(Enemy):
                 # if player is in range, fire a projectile at the player.
 
         if self.remove: 
-            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000)
+            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 2)
             # create 5 particles on death. 
 
 class ChargerEnemy(Enemy):
@@ -197,7 +197,7 @@ class ChargerEnemy(Enemy):
             # creates parry indicator particles.
 
         if self.remove:
-            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000)
+            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 2)
             # create 5 particles on death. 
 
 class SniperEnemy(Enemy):
