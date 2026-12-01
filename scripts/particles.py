@@ -37,9 +37,10 @@ class Particle(Instance):
 
 class EnemyParticle(Particle):
     def __init__(self, window, x, y, width, height, direction, speed, drag, duration, value): 
-        super().__init__(window, "EnemyParticle", "assets/images/placeholder_green.png", x, y, width, height, direction, speed, drag, duration)
+        super().__init__(window, "EnemyParticle", "assets/images/placeholder_white.png", x, y, width, height, direction, speed, drag, duration)
         self.value = value
-        
+        self._sprite.fill((0, 255, 0), special_flags=pygame.BLEND_RGB_MULT)
+
     def update(self, data):
         for player in data["instances"].all_instances["Player"]:
             if not player.type == "Player": continue
@@ -47,6 +48,10 @@ class EnemyParticle(Particle):
             if self.get_collision(player): self.remove = True
 
         super().update(data)
+
+    def render(self, camera):
+        self._sprite.set_alpha(255 - round(255 * ((pygame.time.get_ticks() - self._init_ticks) / self.duration)))
+        self._window.blit(self._sprite, (self.x - self.width / 2 - camera.x + camera.shake_x, self.y - self.height / 2 - camera.y + camera.shake_y))
 
 class ProjectileParticle(Particle):
     def __init__(self, window, sprite, x, y, width, height, direction, speed, drag, duration): super().__init__(window, "ProjectileParticle", sprite, x, y, width, height, direction, speed, drag, duration)
