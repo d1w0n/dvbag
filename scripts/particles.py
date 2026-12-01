@@ -53,6 +53,13 @@ class EnemyParticle(Particle):
         self._sprite.set_alpha(255 - round(255 * ((pygame.time.get_ticks() - self._init_ticks) / self.duration)))
         self._window.blit(self._sprite, (self.x - self.width / 2 - camera.x + camera.shake_x, self.y - self.height / 2 - camera.y + camera.shake_y))
 
+class ExperienceParticle(EnemyParticle):
+    def __init__(self, window, x, y, width, height, direction, speed, drag, duration, value): 
+        super().__init__(window, x, y, width, height, direction, speed, drag, duration, value)
+        self.type = "ExperienceParticle"
+        self.set_sprite("assets/images/dot_white.png")
+        self._sprite.fill((0, 255, 255), special_flags=pygame.BLEND_RGB_MULT)
+
 class ProjectileParticle(Particle):
     def __init__(self, window, sprite, x, y, width, height, direction, speed, drag, duration): super().__init__(window, "ProjectileParticle", sprite, x, y, width, height, direction, speed, drag, duration)
     def update(self, data):

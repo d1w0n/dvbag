@@ -92,6 +92,7 @@ class InstanceLists:
     def add_Explosion(self, *args): self.add_instances.append(Explosion(*args))
     def add_ExplosionFade(self, *args): self.add_instances.append(ExplosionFade(*args))
     def add_BombProjectile(self, *args): self.add_instances.append(BombProjectile(*args))
+    def add_ExperienceParticle(self, *args): self.add_instances.append(ExperienceParticle(*args))
     """
     end of instance management methods chunk.
     """

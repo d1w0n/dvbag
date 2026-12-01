@@ -36,6 +36,10 @@ class Enemy(Instance):
         self._alpha_offset = 255
         if not score == 0: self.add_score(data, score)
 
+    def death_effect(self, data):
+        for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 2)
+        for _ in range(10): data["instances"].add_ExperienceParticle(self._window, self.x, self.y, 12, 12, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 1)
+
     def update(self, data): # TODO currently, enemies ignore room borders because current ai only moves towards the player. this will cause issues when adding enemies with smarter ai (like being able to dodge attacks.) implement enemies having to do room border checks.
         self._alpha_offset *= 0.8
         for target in data["instances"].all_instances[self.target_instance]:
@@ -60,9 +64,7 @@ class Enemy(Instance):
             self._angle = -math.degrees(math.atan2(self._dy, self._dx))
         # moves towards the target position and angle.
 
-        if self.remove:
-            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 2)
-            # create 5 particles on death. 
+        if self.remove: self.death_effect(data)
 
     def render(self, camera):
         _rotated = pygame.transform.rotate(self._sprite, self._angle)
@@ -116,9 +118,7 @@ class ProjectileEnemy(Enemy):
                 for _ in range(3): data["instances"].add_ProjectileParticle(self._window, "assets/images/enemyprojectile.png", self.x, self.y, 12, 12, math.degrees(math.atan2(self.target_y - self.y, self.target_x - self.x)) + random.randint(-45, 45), 15, 1, 250)
                 # if player is in range, fire a projectile at the player.
 
-        if self.remove: 
-            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 2)
-            # create 5 particles on death. 
+        if self.remove: self.death_effect(data)
 
 class ChargerEnemy(Enemy):
     def __init__(self, window, x, y, width, height, health, speed, damage, range):
@@ -196,9 +196,7 @@ class ChargerEnemy(Enemy):
             self.spawn_particle = False
             # creates parry indicator particles.
 
-        if self.remove:
-            for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 2)
-            # create 5 particles on death. 
+        if self.remove: self.death_effect(data)
 
 class SniperEnemy(Enemy):
     def __init__(self, window, x, y, width, height, health, speed, damage, range, cooldown):
