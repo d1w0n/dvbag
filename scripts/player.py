@@ -30,12 +30,17 @@ class Player(Instance):
         self.dash_duration = 250
         self.trail_timer = 0
         self.magnet_range = 100
+        self.xp = 0
         self._angle = 0
 
     def update_health_ui(self, ui_list):
         for element in ui_list:
             if element.name == "HealthBar": element.stat = self.health
-            elif element.name == "HealthText": element.set_text("Health: " + str(self.health) + "")
+            elif element.name == "HealthText": element.set_text("Health: " + str(self.health))
+
+    def update_xp_ui(self, ui_list):
+        for element in ui_list:
+            if element.name == "ExperienceText": element.set_text("XP: " + str(self.xp))
 
     def recieve_damage(self, damage, data):
         self.damage_ticks = pygame.time.get_ticks()
@@ -62,13 +67,18 @@ class Player(Instance):
                 if not projectile.type == "EnemyProjectile": continue
                 if self.get_collision(projectile): self.recieve_damage(projectile.damage, data)
 
-        if self.health < 100:
-            for particle in self.nearby["Particle"]:
-                if not particle.type == "EnemyParticle": continue
+        for particle in self.nearby["Particle"]:
+            if particle.type == "EnemyParticle":
+                if not self.health < 100: continue
                 if not self.get_collision(particle): continue
                 self.health += particle.value
                 if self.health > 100: self.health = 100
                 self.update_health_ui(data["ui"].ui_lists["ui"])
+
+            if not particle.type == "ExperienceParticle": continue
+            if not self.get_collision(particle): continue
+            self.xp += particle.value
+            self.update_xp_ui(data["ui"].ui_lists["ui"])
 
         key = pygame.key.get_pressed()
         if key[pygame.K_LSHIFT] and not self.dashing and (pygame.time.get_ticks() - self.dash_ticks) > self.dash_cooldown:

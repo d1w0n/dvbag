@@ -89,7 +89,7 @@ class Parry(Melee):
             self.angle_offset = self._angle_offset_init - round((self._angle_offset_init * 2) * ((pygame.time.get_ticks() - self._init_ticks) / self.duration))
             if not (target.type == "EnemyProjectile" or (target.type == "ChargerEnemy" and target.phase == 3)): continue
             if not self.get_collision(target): continue
-            if target.type == self.target_instance: target.parry_ticks = target.parry_cooldown
+            if target.type == self.target_instance: target.parry_ticks = target.parry_cooldown # TODO this doesnt run lol put in a different method please
             data["tick_pause"] += 500
             self.remove = True
 
@@ -108,7 +108,7 @@ class EnemyProjectile(Projectile):
             self.remove = True
             mouse_x, mouse_y = pygame.mouse.get_pos()
             data["instances"].add_Projectile(self._window, "Projectile", "assets/images/enemyprojectile.png", self.x, self.y, 24, 24, math.degrees(math.atan2(mouse_y + data["camera"].y - self.y, mouse_x + data["camera"].x - self.x)), 20, 1, 100, True)
-            data["instances"].add_TextDisplay(self._window, projectile.x, projectile.y, "+PARRY!", 24, (0, 0, 0), None, random.randint(60, 120), 10, 0.9, 1000)
+            data["instances"].add_TextDisplay(self._window, projectile.x, projectile.y, "+PARRY!", 24, (0, 0, 0), None, random.randint(-120, -60), 10, 0.9, 1000)
             for _ in range(5): data["instances"].add_ProjectileParticle(self._window, "assets/images/enemyprojectile.png", projectile.x, projectile.y, 12, 12, random.randint(0, 360), 15, 1, 250)
             data["camera"].add_shake(0.8, 20)
             # visual effects.
@@ -141,7 +141,6 @@ class Beam(Projectile):
         if self.get_wall_collision(data):
             self.remove = True
             pass
-
         # checks for spawn collision.
 
         self.cell = data["instances"].get_cell(self.x, self.y)

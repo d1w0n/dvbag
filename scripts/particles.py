@@ -39,7 +39,7 @@ class EnemyParticle(Particle):
     def __init__(self, window, x, y, width, height, direction, speed, drag, duration, value): 
         super().__init__(window, "EnemyParticle", "assets/images/placeholder_white.png", x, y, width, height, direction, speed, drag, duration)
         self.value = value
-        self._sprite.fill((0, 255, 0), special_flags=pygame.BLEND_RGB_MULT)
+        self.tint_sprite((0, 255, 0))
 
     def update(self, data):
         for player in data["instances"].all_instances["Player"]:
@@ -58,7 +58,7 @@ class ExperienceParticle(EnemyParticle):
         super().__init__(window, x, y, width, height, direction, speed, drag, duration, value)
         self.type = "ExperienceParticle"
         self.set_sprite("assets/images/dot_white.png")
-        self._sprite.fill((0, 255, 255), special_flags=pygame.BLEND_RGB_MULT)
+        self.tint_sprite((0, 255, 255))
 
 class ProjectileParticle(Particle):
     def __init__(self, window, sprite, x, y, width, height, direction, speed, drag, duration): super().__init__(window, "ProjectileParticle", sprite, x, y, width, height, direction, speed, drag, duration)

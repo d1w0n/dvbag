@@ -72,9 +72,5 @@ class Instance(ABC):
         self.spritepath = file
         self._sprite = pygame.image.load(os.path.join(BASE_DIR, *file.replace("\\", "/").split("/"))).convert_alpha()
         self._sprite = pygame.transform.scale(self._sprite, (round(self.width), round(self.height)))
-    """
-    def tint_surface(surface, color):
-        tinted = surface.copy()
-        tinted.fill(color, special_flags=pygame.BLEND_RGB_MULT)
-        return tinted
-    """
+
+    def tint_sprite(self, color: tuple) -> None: self._sprite.fill(color, special_flags=pygame.BLEND_RGB_MULT)
