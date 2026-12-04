@@ -154,12 +154,15 @@ class ExplosionFade(Particle):
         self._window.blit(self._sprite, (self.x - self.width / 2 - camera.x + camera.shake_x, self.y - self.height / 2 - camera.y + camera.shake_y))
 
 class LevelParticle(Particle):
-    def __init__(self, window, x, y, width, height, direction, speed, drag, duration):
+    def __init__(self, window, x, y, width, height, direction, speed, drag, duration, frequency):
         super().__init__(window, "LevelParticle", "assets/images/cyanflash.png", x, y, width, height, direction, speed, drag, duration)
-        self._scale_offset = random.randint(0, 1)
+        self.frequency = frequency
+        self._init_width = width
+        self._init_height = height
+        self._scale_offset = random.randint(0, 100) / 100
 
     def tick(self, data):
-        self.width = 48 + round(24 * math.cos(self._scale_offset + 0.02 * (pygame.time.get_ticks() - self._init_ticks)))
-        self.height = 48 + round(24 * math.sin(self._scale_offset + 0.02 * (pygame.time.get_ticks() - self._init_ticks)))
+        self.width = self._init_width + round((self._init_width / 2) * math.cos(self._scale_offset * math.pi + self.frequency * (pygame.time.get_ticks() - self._init_ticks)))
+        self.height = self._init_height + round((self._init_height / 2) * math.sin(self._scale_offset * math.pi + self.frequency * (pygame.time.get_ticks() - self._init_ticks)))
         self.scale_sprite()
         super().tick(data)

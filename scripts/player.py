@@ -78,10 +78,13 @@ class Player(Instance):
             if not particle.type == "ExperienceParticle": continue
             if not self.get_collision(particle): continue
             self.xp += particle.value
-            if self.xp >= 100: 
+            if self.xp >= 100:
                 self.level += 1
                 self.xp -= 100
-                for _ in range(15): data["instances"].add_LevelParticle(self._window, self.x, self.y, 48, 48, random.randint(0, 360), random.randint(5, 15), 0.9, 1000)
+                for _ in range(15): 
+                    _random_size = random.randint(36, 60)
+                    data["instances"].add_LevelParticle(self._window, self.x, self.y, _random_size, _random_size, random.randint(0, 360), random.randint(5, 15), 0.9, random.randint(1000, 2000), random.randint(1, 3) / 100)
+
             self.update_xp_ui(data["ui"].ui_lists["ui"])
 
         key = pygame.key.get_pressed()
