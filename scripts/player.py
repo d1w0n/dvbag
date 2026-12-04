@@ -4,8 +4,6 @@ import math
 import random
 import config
 
-pygame.init()
-
 class Player(Instance):
     def __init__(self, window, sprite, x, y, width, height, health, speed):
         super().__init__("Player", "Player", sprite, window, x, y, width, height)
@@ -31,6 +29,7 @@ class Player(Instance):
         self.trail_timer = 0
         self.magnet_range = 100
         self.xp = 0
+        self.level = 0
         self._angle = 0
 
     def update_health_ui(self, ui_list):
@@ -40,7 +39,8 @@ class Player(Instance):
 
     def update_xp_ui(self, ui_list):
         for element in ui_list:
-            if element.name == "ExperienceText": element.set_text("XP: " + str(self.xp))
+            if element.name == "ExperienceBar": element.stat = self.xp
+            elif element.name == "LevelText": element.set_text("LVL: " + str(self.level))
 
     def recieve_damage(self, damage, data):
         self.damage_ticks = pygame.time.get_ticks()
@@ -78,6 +78,10 @@ class Player(Instance):
             if not particle.type == "ExperienceParticle": continue
             if not self.get_collision(particle): continue
             self.xp += particle.value
+            if self.xp >= 100: 
+                self.level += 1
+                self.xp -= 100
+                for _ in range(15): data["instances"].add_LevelParticle(self._window, self.x, self.y, 48, 48, random.randint(0, 360), random.randint(5, 15), 0.9, 1000)
             self.update_xp_ui(data["ui"].ui_lists["ui"])
 
         key = pygame.key.get_pressed()

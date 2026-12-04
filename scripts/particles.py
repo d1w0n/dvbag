@@ -1,7 +1,7 @@
 import pygame
+import math
+import random
 from scripts.instance import Instance
-
-pygame.init()
 
 class Particle(Instance):
     def __init__(self, window, type, sprite, x, y, width, height, direction, speed, drag, duration):
@@ -152,3 +152,14 @@ class ExplosionFade(Particle):
     def render(self, camera):
         self._sprite.set_alpha(255 - round(255 * ((pygame.time.get_ticks() - self._init_ticks) / self.duration)))
         self._window.blit(self._sprite, (self.x - self.width / 2 - camera.x + camera.shake_x, self.y - self.height / 2 - camera.y + camera.shake_y))
+
+class LevelParticle(Particle):
+    def __init__(self, window, x, y, width, height, direction, speed, drag, duration):
+        super().__init__(window, "LevelParticle", "assets/images/cyanflash.png", x, y, width, height, direction, speed, drag, duration)
+        self._scale_offset = random.randint(0, 1)
+
+    def tick(self, data):
+        self.width = 48 + round(24 * math.cos(self._scale_offset + 0.02 * (pygame.time.get_ticks() - self._init_ticks)))
+        self.height = 48 + round(24 * math.sin(self._scale_offset + 0.02 * (pygame.time.get_ticks() - self._init_ticks)))
+        self.scale_sprite()
+        super().tick(data)

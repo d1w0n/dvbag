@@ -70,7 +70,9 @@ class Instance(ABC):
     
     def set_sprite(self, file):
         self.spritepath = file
-        self._sprite = pygame.image.load(os.path.join(BASE_DIR, *file.replace("\\", "/").split("/"))).convert_alpha()
-        self._sprite = pygame.transform.scale(self._sprite, (round(self.width), round(self.height)))
+        self._image = pygame.image.load(os.path.join(BASE_DIR, *file.replace("\\", "/").split("/"))).convert_alpha()
+        self.scale_sprite()
+
+    def scale_sprite(self): self._sprite = pygame.transform.scale(self._image, (round(self.width), round(self.height)))
 
     def tint_sprite(self, color: tuple) -> None: self._sprite.fill(color, special_flags=pygame.BLEND_RGB_MULT)

@@ -74,7 +74,8 @@ class Enemy(Instance):
 
 class ProjectileEnemy(Enemy):
     def __init__(self, window, x, y, width, height, health, speed, damage, range, cooldown):
-        super().__init__(window, "ProjectileEnemy", "assets/images/placeholder_dark_red.png", x, y, width, height, health, speed, damage)
+        super().__init__(window, "ProjectileEnemy", "assets/images/placeholder_white.png", x, y, width, height, health, speed, damage)
+        self.tint_sprite((127, 0, 0))
         self.range = range
         self.spawn_projectile = False
         self.cooldown_ticks = 0
@@ -122,7 +123,8 @@ class ProjectileEnemy(Enemy):
 
 class ChargerEnemy(Enemy):
     def __init__(self, window, x, y, width, height, health, speed, damage, range):
-        super().__init__(window, "ChargerEnemy", "assets/images/placeholder_red.png", x, y, width, height, health, speed, damage)
+        super().__init__(window, "ChargerEnemy", "assets/images/placeholder_white.png", x, y, width, height, health, speed, damage)
+        self.tint_sprite((255, 0, 0))
         self.range = range
         self._phase_ticks = pygame.time.get_ticks()
         self.spawn_particle = False

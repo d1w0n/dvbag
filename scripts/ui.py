@@ -23,11 +23,12 @@ class UI(ABC):
     def __str__(self): return f"{self.name} at ({round(self.x, 2)}, {round(self.y, 2)})"
 
 class Bar(UI):
-    def __init__(self, name, window, x, y, width, height, color, stat = 100):
+    def __init__(self, name, window, x, y, width, height, color, stat, limit):
         super().__init__("Bar", name, window, x, y, width, height, color)
         self.stat = stat
+        self.limit = limit
 
-    def render(self): pygame.draw.line(self._window, self.color, (self.x, self.y + self.height / 2), (self.x + self.width * (self.stat / 100), self.y + self.height / 2), self.height)
+    def render(self): pygame.draw.line(self._window, self.color, (self.x, self.y + self.height / 2), (self.x + self.width * (self.stat / self.limit), self.y + self.height / 2), self.height)
 
 class Text(UI):
     def __init__(self, name, window, x, y, size, text, color, font = None):
