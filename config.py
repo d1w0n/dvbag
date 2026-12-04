@@ -1,7 +1,6 @@
 """
 run main.py for the main program. this is only a config file.
 """
-
 import os 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))

@@ -1,4 +1,3 @@
-import pygame
 import math
 from scripts.player import *
 from scripts.enemies import *
@@ -6,8 +5,6 @@ from scripts.projectiles import *
 from scripts.particles import *
 from scripts.ui import *
 from scripts.objects import *
-
-pygame.init()
 
 class InstanceLists:
     def __init__(self, *args):

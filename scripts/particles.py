@@ -147,7 +147,7 @@ class ExplosionFade(Particle):
         self.radius = self._new_size
         self.width = self.radius
         self.height = self.radius
-        self.set_sprite(self.spritepath)
+        self.scale_sprite()
 
     def render(self, camera):
         self._sprite.set_alpha(255 - round(255 * ((pygame.time.get_ticks() - self._init_ticks) / self.duration)))

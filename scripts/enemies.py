@@ -3,8 +3,6 @@ import pygame
 import math
 import random
 
-pygame.init()
-
 class Enemy(Instance):
     def __init__(self, window, type, sprite, x, y, width, height, health, speed, damage):
         super().__init__("Enemy", type, sprite, window, x, y, width, height)
@@ -37,6 +35,7 @@ class Enemy(Instance):
         if not score == 0: self.add_score(data, score)
 
     def death_effect(self, data):
+        data["tick_pause"] += 1000
         for _ in range(5): data["instances"].add_EnemyParticle(self._window, self.x, self.y, 24, 24, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 2)
         for _ in range(10): data["instances"].add_ExperienceParticle(self._window, self.x, self.y, 12, 12, random.randint(1, 360), random.randint(5, 10), 0.9, 3000, 1)
 

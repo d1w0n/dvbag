@@ -3,8 +3,6 @@ import os
 import pygame
 from config import BASE_DIR
 
-pygame.init()
-
 class UI(ABC):
     def __init__(self, type, name, window, x, y, width, height, color):
         self._window = window

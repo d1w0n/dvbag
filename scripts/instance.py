@@ -4,8 +4,6 @@ import pygame
 import math
 from config import BASE_DIR
 
-pygame.init()
-
 class Instance(ABC):
 
     @abstractmethod

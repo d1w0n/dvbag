@@ -3,8 +3,6 @@ import pygame
 import math
 import random
 
-pygame.init()
-
 class Projectile(Instance):
     def __init__(self, window, type, sprite, x, y, width, height, direction, speed, drag, damage, trail = False):
         super().__init__("Projectile", type, sprite, window, x, y, width, height)

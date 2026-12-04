@@ -2,8 +2,6 @@
 from abc import ABC
 import pygame
 
-pygame.init()
-
 class Object(ABC):
     def __init__(self, window, static, x, y, width, height, color):
         self._window = window
